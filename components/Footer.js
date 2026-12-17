@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-700 py-4 text-center text-sm">
-        © {new Date().getFullYear()} PizzaHub. All rights reserved.
+        © 2026 PizzaHub. All rights reserved.
       </div>
     </footer>
   );
