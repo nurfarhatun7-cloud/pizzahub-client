@@ -91,7 +91,7 @@ export default function AdminItemsPage() {
         <select value={status} onChange={handleFilter} className="rounded-lg border bg-white p-3">
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
-            <option key={s} value={s} className="capitalize">{s}</option>
+            <option key={s} value={s}>{s}</option>
           ))}
         </select>
       </div>
