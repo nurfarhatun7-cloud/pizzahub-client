@@ -23,21 +23,30 @@ const barColor = {
 
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     apiFetch("/api/admin/stats")
       .then(setStats)
-      .catch((error) => {
-        toast.error(error.message);
-        setFailed(true);
+      .catch((err) => {
+        toast.error(err.message);
+        setError(err.message);
       });
   }, []);
 
-  if (failed) return <p className="text-gray-600">Could not load the dashboard data.</p>;
+  if (error) {
+    return (
+      <div className="rounded-2xl bg-white p-8 text-center shadow">
+        <p className="mb-2 font-semibold text-red-600">Could not load the dashboard data</p>
+        <p className="text-sm text-gray-600">{error}</p>
+      </div>
+    );
+  }
+
   if (!stats) return <Loader text="Loading dashboard..." />;
 
-  const max = Math.max(...stats.itemsByStatus.map((row) => row.count), 1);
+  const rows = Array.isArray(stats.itemsByStatus) ? stats.itemsByStatus : [];
+  const max = Math.max(...rows.map((row) => row.count || 0), 1);
 
   return (
     <div>
@@ -47,18 +56,18 @@ export default function AdminOverview() {
         {cards.map((card) => (
           <div key={card.key} className="rounded-2xl bg-white p-6 shadow">
             <p className="text-sm text-gray-500">{card.label}</p>
-            <p className="mt-1 text-3xl font-bold">{stats[card.key]}</p>
+            <p className="mt-1 text-3xl font-bold">{stats[card.key] ?? 0}</p>
           </div>
         ))}
       </div>
 
       <div className="rounded-2xl bg-white p-6 shadow">
         <h2 className="mb-4 text-lg font-bold">Menu items by status</h2>
-        {stats.itemsByStatus.length === 0 ? (
+        {rows.length === 0 ? (
           <p className="text-gray-500">No items yet.</p>
         ) : (
           <div className="space-y-3">
-            {stats.itemsByStatus.map((row) => (
+            {rows.map((row) => (
               <div key={row.status}>
                 <div className="mb-1 flex justify-between text-sm capitalize">
                   <span>{row.status}</span>
@@ -67,7 +76,7 @@ export default function AdminOverview() {
                 <div className="h-3 rounded-full bg-gray-100">
                   <div
                     className={`h-3 rounded-full ${barColor[row.status] || "bg-gray-400"}`}
-                    style={{ width: `${(row.count / max) * 100}%` }}
+                    style={{ width: `${((row.count || 0) / max) * 100}%` }}
                   />
                 </div>
               </div>
