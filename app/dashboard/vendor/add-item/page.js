@@ -16,7 +16,11 @@ export default function AddItemPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-3xl font-bold text-red-600">Add Menu Item</h1>
+      <h1 className="mb-2 text-3xl font-bold text-red-600">Add Menu Item</h1>
+      <p className="mb-6 text-sm text-gray-600">
+        The first request after a quiet period can take up to 30 seconds. Please wait, and check
+        My Menu Items before submitting again.
+      </p>
       <MenuItemForm submitLabel="Submit Item" onSubmit={handleCreate} />
     </div>
   );
